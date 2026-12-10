@@ -53,7 +53,7 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>🛍️ Marketplace{config.env !== "production" && ` (${config.env.toUpperCase()})`}</h1>
+        <h1>🛍️ {config.appName} Marketplace{config.env !== "production" && ` (${config.env.toUpperCase()})`}</h1>
         <input
           placeholder="Search products..."
           value={query}
