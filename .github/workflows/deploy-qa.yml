@@ -1,0 +1,47 @@
+﻿name: Deploy Frontend - QA
+
+# qa.salonox.com/marketplace
+on:
+  push:
+    branches: [qa]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-qa
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: qa
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build:qa
+
+      # App is built with base "/marketplace/", so files must live under /marketplace/
+      - name: Prepare output
+        run: |
+          mkdir -p out/marketplace
+          cp -r dist/. out/marketplace/
+
+      - name: Ensure Pages project exists
+        run: npx wrangler@3 pages project create "${{ vars.CF_PAGES_PROJECT }}" --production-branch=main || true
+
+      - name: Deploy to Cloudflare Pages
+        run: npx wrangler@3 pages deploy out --project-name="${{ vars.CF_PAGES_PROJECT }}" --branch=main
+
+      - name: Deploy routing Worker (/marketplace/* -> Pages)
+        working-directory: worker
+        run: npx wrangler@3 deploy --env qa

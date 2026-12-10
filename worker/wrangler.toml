@@ -1,0 +1,30 @@
+name = "salonox-marketplace-router"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# PAGES_ORIGIN = the *.pages.dev URL of each environment's Pages project.
+# Replace the project names if you use different ones (CF_PAGES_PROJECT in GitHub).
+
+[env.dev]
+name = "salonox-marketplace-router-dev"
+vars = { PAGES_ORIGIN = "https://salonox-marketplace-dev.pages.dev" }
+routes = [
+  { pattern = "dev.salonox.com/marketplace", zone_name = "salonox.com" },
+  { pattern = "dev.salonox.com/marketplace/*", zone_name = "salonox.com" },
+]
+
+[env.qa]
+name = "salonox-marketplace-router-qa"
+vars = { PAGES_ORIGIN = "https://salonox-marketplace-qa.pages.dev" }
+routes = [
+  { pattern = "qa.salonox.com/marketplace", zone_name = "salonox.com" },
+  { pattern = "qa.salonox.com/marketplace/*", zone_name = "salonox.com" },
+]
+
+[env.production]
+name = "salonox-marketplace-router-prod"
+vars = { PAGES_ORIGIN = "https://salonox-marketplace-prod.pages.dev" }
+routes = [
+  { pattern = "salonox.com/marketplace", zone_name = "salonox.com" },
+  { pattern = "salonox.com/marketplace/*", zone_name = "salonox.com" },
+]
