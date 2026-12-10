@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { products } from "./products";
+import { config } from "./config";
 
 type Cart = Record<number, number>;
 
@@ -52,7 +53,7 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>🛍️ Marketplace</h1>
+        <h1>🛍️ Marketplace{config.env !== "production" && ` (${config.env.toUpperCase()})`}</h1>
         <input
           placeholder="Search products..."
           value={query}

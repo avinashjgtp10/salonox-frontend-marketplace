@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:qa": "vite --mode qa",
+    "build:dev": "tsc --noEmit && vite build --mode development",
+    "build:qa": "tsc --noEmit && vite build --mode qa",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
